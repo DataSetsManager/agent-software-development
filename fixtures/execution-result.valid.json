@@ -1,0 +1,26 @@
+{
+  "authorization": {
+    "repository": "DataSetsManager/server",
+    "issue_number": 42,
+    "timeline_event_id": "900",
+    "approved_by": "NeoUKR",
+    "approved_at": "2026-08-02T10:00:00Z",
+    "scope_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "branch": "agent/42-implement-safe-change",
+  "changed_files": ["src/example.py"],
+  "tests": [
+    {
+      "command": ["python", "-m", "unittest"],
+      "status": "passed",
+      "returncode": 0
+    }
+  ],
+  "draft_pr": "https://github.com/DataSetsManager/server/pull/42",
+  "codex": {
+    "thread_id": "thread-1",
+    "turn_id": "turn-1",
+    "status": "completed"
+  },
+  "status": "draft_pr_created"
+}

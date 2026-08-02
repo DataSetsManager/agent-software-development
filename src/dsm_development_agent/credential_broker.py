@@ -8,8 +8,12 @@ class Lease:
     value: str
     expires_at: float
     def read(self)->str:
-        if time.monotonic()>=self.expires_at: raise RuntimeError("credential lease expired")
-        return self.value
+        if not self.value or time.monotonic()>=self.expires_at:
+            self.revoke()
+            raise RuntimeError("credential lease expired or was already consumed")
+        value = self.value
+        self.revoke()
+        return value
     def revoke(self): self.value=""; self.expires_at=0
 
 def windows_credential(target:str="DataSetsManager/OpenAI",ttl_seconds:int=60)->Lease:

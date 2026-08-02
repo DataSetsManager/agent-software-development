@@ -1,1 +1,39 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://github.com/DataSetsManager/agent-software-development/releases/download/v0.1.0/development-authorization.schema.json","type":"object","additionalProperties":false,"required":["repository","issue_number","timeline_event_id","approved_by","approved_at","scope_sha256"],"properties":{"repository":{"type":"string"},"issue_number":{"type":"integer","minimum":1},"timeline_event_id":{"type":"string"},"approved_by":{"const":"NeoUKR"},"approved_at":{"type":"string","format":"date-time"},"scope_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DataSetsManager/agent-software-development/releases/download/v0.1.0/development-authorization.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repository",
+    "issue_number",
+    "timeline_event_id",
+    "approved_by",
+    "approved_at",
+    "scope_sha256"
+  ],
+  "properties": {
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "issue_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timeline_event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approved_by": {
+      "const": "NeoUKR"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
