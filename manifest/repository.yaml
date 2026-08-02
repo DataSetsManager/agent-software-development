@@ -1,0 +1,15 @@
+schema_version: "1.0"
+repository: DataSetsManager/agent-software-development
+display_name: Agent Software Development
+version: 0.1.0
+license: MIT
+owner: NeoUKR
+change_authority: NeoUKR
+default_branch: main
+visibility: public
+sdk: {package: openai-codex, version: 0.144.4, runtime: pinned-by-sdk}
+authorization: {label: 'status:ready-for-development', command: '/agent approve', actor: NeoUKR, immutable_timeline_event: required}
+sandbox: workspace_write
+branch_pattern: 'agent/<issue>-<slug>'
+output: draft-pull-request-only
+contracts: {authorization: schemas/development-authorization.schema.json, result: schemas/execution-result.schema.json}
